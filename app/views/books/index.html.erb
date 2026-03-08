@@ -1,0 +1,11 @@
+<h1>Books#index</h1>
+<ul>
+    <% @books.each do |book| %>
+    <li>
+        <%= book.title %>
+        <a href="/books/<%=book.id%>">Ver más</a>
+    </li>
+    <%end%>
+</ul>
+
+<%= link_to "Agregar nuevo libro", new_book_path%>
