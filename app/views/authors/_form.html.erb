@@ -1,0 +1,17 @@
+<%=form_with model: author do |form|%>
+
+<div>
+    <%= form.label :first_name, "Nombre"%>
+    <%= form.text_field :first_name %>
+</div>
+
+<div>
+    <%= form.label :last_name, "Apellido"%>
+    <%= form.text_field :last_name %>
+</div>
+
+<div>
+    <%= form.submit "Guardar"%> 
+</div>
+<%= @author.errors.full_messages %>
+<%end%>

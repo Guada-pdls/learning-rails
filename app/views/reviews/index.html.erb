@@ -1,0 +1,12 @@
+<h1>Reviews#index</h1>
+<ul>
+    <% @reviews.each do |review| %>
+    <li>
+        <%= review.title %>
+        <p><%= review.content%></p>
+        <a href="/reviews/<%=review.id%>">Ver más</a>
+    </li>
+    <%end%>
+</ul>
+
+<%= link_to "Agregar nueva reseña", new_review_path%><br>

@@ -1,0 +1,10 @@
+<h1><%= @author.first_name %> <%= @author.last_name%></h1>
+<div>
+    <ul>
+    <% @author.books.each do |book|%>
+        <li>
+            <h5><%= book.title%></h5>
+        </li>
+    <%end%>
+    </ul>
+</div>

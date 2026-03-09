@@ -10,24 +10,46 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_07_044949) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_09_020019) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
+  create_table "articles", force: :cascade do |t|
+    t.bigint "author_id", null: false
+    t.text "content"
+    t.datetime "created_at", null: false
+    t.string "title"
+    t.datetime "updated_at", null: false
+    t.index ["author_id"], name: "index_articles_on_author_id"
+  end
+
   create_table "authors", force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.string "firstName"
-    t.string "lastName"
+    t.string "first_name"
+    t.string "last_name"
     t.datetime "updated_at", null: false
   end
 
   create_table "books", force: :cascade do |t|
     t.bigint "author_id", null: false
+    t.decimal "average_rating"
     t.datetime "created_at", null: false
+    t.date "published_date"
     t.string "title"
     t.datetime "updated_at", null: false
     t.index ["author_id"], name: "index_books_on_author_id"
   end
 
+  create_table "reviews", force: :cascade do |t|
+    t.text "content"
+    t.datetime "created_at", null: false
+    t.bigint "reviewable_id", null: false
+    t.string "reviewable_type", null: false
+    t.string "title"
+    t.datetime "updated_at", null: false
+    t.index ["reviewable_type", "reviewable_id"], name: "index_reviews_on_reviewable"
+  end
+
+  add_foreign_key "articles", "authors"
   add_foreign_key "books", "authors"
 end
